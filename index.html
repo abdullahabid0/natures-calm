@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nature's Calm Spa - Premium Shopify Theme Concept</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts: Playfair Display (Luxury Serif) & Montserrat (Modern Clean Sans) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* Custom Design Variables supporting real-time theme customization */
+:root {
+--primary-green: #4A5D4E;
+--primary-green-hover: #3c4d40;
+--soft-cream: #F9F7F2;
+--accent-slate: #7A8B8C;
+--text-dark: #2C332D;
+--text-muted: #5A625C;
+--accent-gold: #D8C3A5;
+}
+
+body {
+font-family: 'Montserrat', sans-serif;
+background-color: var(--soft-cream);
+color: var(--text-dark);
+transition: all 0.4s ease;
+}
+
+h1, h2, h3, h4, h5, .serif-font {
+font-family: 'Playfair Display', serif;
+}
+
+/* Smooth scroll & customized scrollbar */
+html {
+scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+width: 8px;
+}
+::-webkit-scrollbar-track {
+background: var(--soft-cream);
+}
+::-webkit-scrollbar-thumb {
+background: var(--primary-green);
+border-radius: 4px;
+}
+
+/* Active State Classes */
+.color-dot-active {
+outline: 2px solid var(--text-dark);
+outline-offset: 2px;
+}
+
+.filter-btn-active {
+background-color: var(--primary-green) !important;
+color: white !important;
+}
+
+/* Immersive glassmorphism for drawers & popups */
+.glass-panel {
+background: rgba(255, 255, 255, 0.9);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+}
+</style>
+</head>
+<body class="relative">
+
+<!-- 1. ANNOUNCEMENT BAR (Shopify Standard) -->
+<div class="w-full text-center py-2 px-4 text-xs tracking-widest uppercase transition-colors duration-300" style="background-color: var(--primary-green); color: var(--soft-cream);">
+🌱 Complimentary shipping on all botanical sets over Rs. 7,000 | 100% Vegan & Cruelty-Free
+</div>
+
+<!-- 2. STICKY HEADER & BRAND NAVIGATION -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100 transition-all duration-300">
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between relative">
+
+<!-- Left / Center align wrapper (Logo & Menu) -->
+<div class="flex items-center justify-center md:justify-start space-x-12 w-full md:w-auto">
+<!-- Brand Logo (Mobile: Centered, Desktop: Left-aligned) -->
+<a href="#" class="text-2xl md:text-3xl font-semibold tracking-wider text-center md:text-left block shrink-0" style="color: var(--primary-green);">
+Nature's Calm <span class="text-xs uppercase block tracking-[0.25em] font-sans font-light -mt-1 text-gray-500">Botanical Spa</span>
+</a>
+
+<!-- Navigation Links (Desktop: Positioned immediately after the logo) -->
+<nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wider uppercase text-gray-700">
+<a href="#featured-products" class="hover:text-emerald-800 transition-colors">Shop All</a>
+<a href="#collections" class="hover:text-emerald-800 transition-colors">Collections</a>
+<a href="#ingredients" class="hover:text-emerald-800 transition-colors">Ingredients</a>
+<a href="#about" class="hover:text-emerald-800 transition-colors">Our Story</a>
+</nav>
+</div>
+
+<!-- Customer Icons / Cart Actions -->
+<div class="flex items-center space-x-3 sm:space-x-6 absolute right-6 md:relative md:right-0">
+<!-- Live Preview Customizer Toggle -->
+<button onclick="toggleCustomizer()" class="text-gray-700 hover:text-emerald-800 transition-colors flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-gray-100 py-1.5 px-3 rounded-full border border-gray-200">
+<i class="fa-solid fa-sliders"></i>
+<span class="hidden sm:inline">Theme Editor</span>
+</button>
+<a href="#" class="text-gray-700 hover:text-emerald-800 transition-colors">
+<i class="fa-regular fa-user text-xl"></i>
+</a>
+<button onclick="toggleCart()" class="relative text-gray-700 hover:text-emerald-800 transition-colors focus:outline-none">
+<i class="fa-solid fa-bag-shopping text-xl"></i>
+<span id="cart-count" class="absolute -top-2.5 -right-2.5 text-[10px] text-white w-5 h-5 rounded-full flex items-center justify-center font-semibold scale-90" style="background-color: var(--primary-green);">0</span>
+</button>
+</div>
+</div>
+</header>
+
+<!-- 3. IMMERSIVE HERO SECTION -->
+<section class="relative min-h-[550px] lg:min-h-[650px] flex items-center bg-cover bg-center overflow-hidden" style="background-image: linear-gradient(rgba(249, 247, 242, 0.7), rgba(249, 247, 242, 0.7)), url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1600');">
+<!-- Floating leaf aesthetic -->
+<div class="absolute -left-10 bottom-10 opacity-10 pointer-events-none w-72">
+<svg viewBox="0 0 200 200" fill="currentColor" class="text-green-800"><path d="M40,100 C40,40 100,40 100,100 C100,160 160,160 160,100 C160,40 100,40 100,100 Z" /></svg>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 w-full relative py-12">
+<div class="max-w-2xl bg-white/60 p-8 md:p-12 rounded-2xl shadow-xl border border-white/40 backdrop-blur-sm">
+<span class="text-xs uppercase font-semibold tracking-[0.3em] block mb-3 text-emerald-800">Premium Holistic Wellness</span>
+<h1 class="text-4xl md:text-6xl font-normal leading-tight mb-6" style="color: var(--text-dark);">
+Pure Botanical Calm. <br><span class="italic font-light">Bottled for your Spa.</span>
+</h1>
+<p class="text-base md:text-lg text-gray-700 leading-relaxed mb-8 max-w-lg">
+Transform your self-care routine with hand-crafted, nutrient-rich skin care and aromatherapies designed to elevate the home spa experience.
+</p>
+<div class="flex flex-col sm:flex-row gap-4">
+<a href="#featured-products" class="inline-block text-center text-sm font-semibold uppercase tracking-widest text-white py-4 px-8 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 rounded-md" style="background-color: var(--primary-green);">
+Explore the Shop
+</a>
+<a href="#ingredients" class="inline-block text-center text-sm font-semibold uppercase tracking-widest py-4 px-8 border hover:bg-white/50 transition-all duration-300 rounded-md" style="color: var(--primary-green); border-color: var(--primary-green);">
+Our Ingredients
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 4. VALUE PROPOSITION BAR (Shopify Trust Factors) -->
+<section class="bg-white border-y border-gray-100 py-10">
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full flex items-center justify-center mb-3 bg-stone-50 text-xl" style="color: var(--primary-green);">
+<i class="fa-solid fa-seedling"></i>
+</div>
+<h4 class="font-semibold text-sm tracking-wider uppercase mb-1">100% Pure Organic</h4>
+<p class="text-xs text-gray-500">No parabens, synthetic fragrances, or fillers.</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full flex items-center justify-center mb-3 bg-stone-50 text-xl" style="color: var(--primary-green);">
+<i class="fa-solid fa-hand-holding-heart"></i>
+</div>
+<h4 class="font-semibold text-sm tracking-wider uppercase mb-1">Hand-Harvested</h4>
+<p class="text-xs text-gray-500">Sourced ethically from organic family farms.</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full flex items-center justify-center mb-3 bg-stone-50 text-xl" style="color: var(--primary-green);">
+<i class="fa-solid fa-glass-water"></i>
+</div>
+<h4 class="font-semibold text-sm tracking-wider uppercase mb-1">Amber Glass Protection</h4>
+<p class="text-xs text-gray-500">Recyclable glass preserves bioactive ingredients.</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-full flex items-center justify-center mb-3 bg-stone-50 text-xl" style="color: var(--primary-green);">
+<i class="fa-solid fa-earth-americas"></i>
+</div>
+<h4 class="font-semibold text-sm tracking-wider uppercase mb-1">Carbon-Neutral Delivery</h4>
+<p class="text-xs text-gray-500">Sustainably packaged and shipped carbon-neutrally.</p>
+</div>
+</div>
+</section>
+
+<!-- 5. INTERACTIVE FEATURED COLLECTION GRID -->
+<section id="featured-products" class="max-w-7xl mx-auto px-6 py-20">
+<div class="text-center max-w-2xl mx-auto mb-12">
+<span class="text-xs uppercase font-bold tracking-widest block mb-2" style="color: var(--primary-green);">Curated Wellness Essentials</span>
+<h2 class="text-3xl md:text-4xl font-normal" style="color: var(--text-dark);">Customer Favorites</h2>
+<div class="w-12 h-[2px] mx-auto mt-4 mb-6" style="background-color: var(--accent-gold);"></div>
+
+<!-- Category Filtering Tabs (Interactive) -->
+<div class="flex flex-wrap justify-center gap-2 mt-4">
+<button onclick="filterCategory('All')" id="btn-All" class="filter-btn filter-btn-active px-5 py-2 text-xs font-semibold tracking-wider uppercase rounded-full bg-white text-gray-700 hover:bg-stone-100 border border-gray-200 shadow-sm transition-all duration-300">
+All Products
+</button>
+<button onclick="filterCategory('Essential Oils')" id="btn-Essential Oils" class="filter-btn px-5 py-2 text-xs font-semibold tracking-wider uppercase rounded-full bg-white text-gray-700 hover:bg-stone-100 border border-gray-200 shadow-sm transition-all duration-300">
+Essential Oils
+</button>
+<button onclick="filterCategory('Body Scrubs')" id="btn-Body Scrubs" class="filter-btn px-5 py-2 text-xs font-semibold tracking-wider uppercase rounded-full bg-white text-gray-700 hover:bg-stone-100 border border-gray-200 shadow-sm transition-all duration-300">
+Body Scrubs
+</button>
+<button onclick="filterCategory('Skincare Kits')" id="btn-Skincare Kits" class="filter-btn px-5 py-2 text-xs font-semibold tracking-wider uppercase rounded-full bg-white text-gray-700 hover:bg-stone-100 border border-gray-200 shadow-sm transition-all duration-300">
+Kits & Bundles
+</button>
+</div>
+</div>
+
+<!-- Dynamic Product Catalog Grid -->
+<div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Product Cards will be rendered dynamically by JavaScript -->
+</div>
+</section>
+
+<!-- 6. HIGH-CONVERTING CUSTOM EDITORIAL GRID (Bleed Hero Design) -->
+<section id="collections" class="w-full bg-white py-20 border-y border-stone-100">
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Story/Narrative Side -->
+<div class="lg:col-span-5 space-y-6">
+<span class="text-xs uppercase tracking-widest font-semibold text-stone-400 block">The Signature Collection</span>
+<h3 class="text-3xl md:text-5xl font-normal leading-tight" style="color: var(--text-dark);">
+The Forest Healing <br><span class="italic font-light">Bath & Ritual Set</span>
+</h3>
+<p class="text-gray-600 leading-relaxed text-sm">
+Recreate the earthy, grounding ambiance of ancient conifer forests. Our Forest Healing set balances pure Himalayan salts, therapeutic cedar wood essences, and mineral-rich trace elements to deeply nourish physical exhaustion.
+</p>
+<!-- Interactive Mini-Add-to-Cart -->
+<div class="p-6 bg-[#F9F7F2] rounded-xl border border-stone-200/60 flex items-center justify-between">
+<div>
+<span class="text-xs block text-stone-500 font-medium">Limited Winter Run</span>
+<h5 class="font-semibold text-stone-800">Forest Healing Ritual Set</h5>
+<div class="flex items-center gap-1.5 mt-1 text-xs">
+<span class="font-bold text-gray-800">Rs. 8,950</span>
+<span class="text-gray-400 line-through">Rs. 10,500</span>
+</div>
+</div>
+<button onclick="addFeatureSet()" class="text-xs font-bold tracking-widest text-white py-3 px-5 uppercase hover:shadow-md active:scale-95 transition-all duration-200 rounded-md" style="background-color: var(--primary-green);">
+Buy Ritual
+</button>
+</div>
+</div>
+
+<!-- Immersive Image Side -->
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="h-[400px] rounded-2xl overflow-hidden shadow-lg border border-stone-100 relative group">
+<img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=600" alt="Forest Healing Ingredients" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+<span class="text-white font-medium text-lg italic serif-font">Cedarwood & Sage Blends</span>
+</div>
+</div>
+<div class="h-[400px] rounded-2xl overflow-hidden shadow-lg border border-stone-100 relative group sm:translate-y-6">
+<img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=600" alt="Bath Salt Ritual" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+<span class="text-white font-medium text-lg italic serif-font">Hand-Blended Crystals</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 7. BOTANICAL INGREDIENT DICTIONARY (High Trust Interactive) -->
+<section id="ingredients" class="max-w-7xl mx-auto px-6 py-20">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-xs uppercase font-bold tracking-widest block mb-2" style="color: var(--primary-green);">Ingredient Transparency</span>
+<h2 class="text-3xl md:text-4xl font-normal" style="color: var(--text-dark);">Active Botanicals</h2>
+<p class="text-sm text-gray-500 mt-2">Click on an active botanical to see its healing properties and therapeutic purpose.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Ingredient 1 -->
+<div class="bg-white p-8 rounded-2xl border border-stone-100 hover:shadow-xl transition-shadow duration-300 text-center">
+<div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center text-2xl mb-6 text-emerald-800 bg-emerald-50">
+<i class="fa-solid fa-seedling"></i>
+</div>
+<h3 class="text-xl font-semibold mb-3">Therapeutic Lavender</h3>
+<p class="text-xs tracking-widest uppercase font-semibold text-stone-400 mb-4">Sourced from Haute-Provence, France</p>
+<p class="text-sm text-gray-600 leading-relaxed">
+Rich in linalool, French lavender relaxes muscular tension and calms hyper-sensitivities in the nervous system to ease insomnia and anxiety.
+</p>
+<span class="inline-block mt-6 text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">Primary Benefit: Sleep Induction</span>
+</div>
+
+<!-- Ingredient 2 -->
+<div class="bg-white p-8 rounded-2xl border border-stone-100 hover:shadow-xl transition-shadow duration-300 text-center">
+<div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center text-2xl mb-6 text-stone-800 bg-stone-100">
+<i class="fa-solid fa-spa"></i>
+</div>
+<h3 class="text-xl font-semibold mb-3">Raw Shea Butter</h3>
+<p class="text-xs tracking-widest uppercase font-semibold text-stone-400 mb-4">Sourced from Northern Ghana</p>
+<p class="text-sm text-gray-600 leading-relaxed">
+Cold-pressed to retain vitamins A, E, and F. Strongly moisturizes flaky, distressed skin, restoring essential protective lipid barriers.
+</p>
+<span class="inline-block mt-6 text-xs font-bold uppercase tracking-wider text-stone-800 bg-stone-100 px-3 py-1 rounded-full">Primary Benefit: Deep Barrier Recovery</span>
+</div>
+
+<!-- Ingredient 3 -->
+<div class="bg-white p-8 rounded-2xl border border-stone-100 hover:shadow-xl transition-shadow duration-300 text-center">
+<div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center text-2xl mb-6 text-cyan-800 bg-cyan-50">
+<i class="fa-solid fa-droplet"></i>
+</div>
+<h3 class="text-xl font-semibold mb-3">Blue Chamomile Oil</h3>
+<p class="text-xs tracking-widest uppercase font-semibold text-stone-400 mb-4">Sourced from Hungarian Plains</p>
+<p class="text-sm text-gray-600 leading-relaxed">
+Steam-distilled to concentrate Chamazulene. Strongly anti-inflammatory, soothing redness, acne, and environmental sensitivities.
+</p>
+<span class="inline-block mt-6 text-xs font-bold uppercase tracking-wider text-cyan-800 bg-cyan-50 px-3 py-1 rounded-full">Primary Benefit: Redness Relief</span>
+</div>
+</div>
+</section>
+
+<!-- 8. HIGH-END BRAND STORY BANNER -->
+<section id="about" class="relative py-24 bg-stone-900 text-stone-100 bg-cover bg-center overflow-hidden" style="background-image: linear-gradient(rgba(44, 51, 45, 0.9), rgba(44, 51, 45, 0.9)), url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1200');">
+<div class="max-w-4xl mx-auto px-6 text-center space-y-8 relative">
+<span class="text-xs uppercase tracking-[0.3em] font-semibold text-emerald-400 block">Rooted in Organic Excellence</span>
+<h2 class="text-3xl md:text-5xl font-normal leading-tight">"Our philosophy is simple: nature contains all the medicine required to feed, calm, and heal our skin."</h2>
+<div class="w-16 h-[1px] mx-auto bg-stone-500"></div>
+<div>
+<p class="text-lg italic serif-font text-stone-300">Elena & Marcus Vance</p>
+<p class="text-xs uppercase tracking-widest text-stone-400 font-sans mt-1">Founders, Nature's Calm Spa</p>
+</div>
+</div>
+</section>
+
+<!-- 9. REASSURING TRUST PROOF (Social Proof Reviews) -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-xs uppercase font-bold tracking-widest block mb-2" style="color: var(--primary-green);">Community Love</span>
+<h2 class="text-3xl md:text-4xl font-normal" style="color: var(--text-dark);">Verified Reviews</h2>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-white p-8 rounded-xl border border-stone-100 shadow-sm">
+<div class="flex text-amber-400 mb-4 text-sm">
+<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+</div>
+<p class="text-sm text-gray-700 leading-relaxed mb-6 italic">
+"The organic Lavender essential oil has completely resolved my nightly sleep anxiety. Just two drops on my satin pillowcase and I sleep deeply. Professional brand!"
+</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-stone-200 flex items-center justify-center font-bold text-sm text-stone-700">SH</div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-gray-800">Sarah H.</h4>
+<span class="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full uppercase font-semibold"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span>
+</div>
+</div>
+</div>
+
+<div class="bg-white p-8 rounded-xl border border-stone-100 shadow-sm">
+<div class="flex text-amber-400 mb-4 text-sm">
+<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+</div>
+<p class="text-sm text-gray-700 leading-relaxed mb-6 italic">
+"The Eucalyptus scrub exfoliates beautifully without leaving that standard plastic grease feel on the body afterwards. Worth every cent."
+</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-stone-200 flex items-center justify-center font-bold text-sm text-stone-700">DK</div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-gray-800">David K.</h4>
+<span class="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full uppercase font-semibold"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span>
+</div>
+</div>
+</div>
+
+<div class="bg-white p-8 rounded-xl border border-stone-100 shadow-sm">
+<div class="flex text-amber-400 mb-4 text-sm">
+<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+</div>
+<p class="text-sm text-gray-700 leading-relaxed mb-6 italic">
+"Absolutely love their eco-conscious amber-glass container approach. Safe, aesthetic, and fits into my minimalist home spa flawlessly."
+</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-stone-200 flex items-center justify-center font-bold text-sm text-stone-700">ML</div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-gray-800">Maria L.</h4>
+<span class="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full uppercase font-semibold"><i class="fa-solid fa-circle-check"></i> Verified Buyer</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 10. NEWSLETTER FOOTER REGISTRY -->
+<section class="bg-stone-100 py-16 border-t border-stone-200/50">
+<div class="max-w-4xl mx-auto px-6 text-center">
+<span class="text-xs uppercase tracking-[0.2em] text-stone-500 font-semibold mb-3 block">Join the Calm Community</span>
+<h2 class="text-2xl md:text-3xl font-normal text-stone-800 mb-4">Receive Wellness Rituals, Special Offers & First Access</h2>
+<p class="text-sm text-stone-600 mb-8 max-w-lg mx-auto">Get 15% off your first organic order when you sign up for our seasonal journal.</p>
+<form onsubmit="handleSubscribe(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+<input type="email" required placeholder="Enter your email address..." class="flex-grow px-5 py-3.5 rounded-md text-sm border border-stone-300 focus:outline-none focus:ring-1 focus:ring-emerald-700 focus:border-emerald-700 bg-white shadow-inner">
+<button type="submit" class="text-xs font-bold tracking-widest text-white py-3.5 px-6 uppercase shadow hover:shadow-md transition-all rounded-md" style="background-color: var(--primary-green);">
+Subscribe
+</button>
+</form>
+</div>
+</section>
+
+<!-- 11. FOOTER -->
+<footer class="bg-stone-900 text-stone-400 py-16 border-t border-stone-800 text-sm">
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div>
+<h4 class="text-stone-100 font-semibold tracking-wider text-base uppercase mb-6 serif-font italic">Nature's Calm Spa</h4>
+<p class="leading-relaxed text-stone-400 mb-6">Premium organic products crafted carefully to feed, heal, and relax the body and mind.</p>
+<div class="flex space-x-4 text-stone-300 text-lg">
+<a href="#" class="hover:text-emerald-400"><i class="fa-brands fa-instagram"></i></a>
+<a href="#" class="hover:text-emerald-400"><i class="fa-brands fa-pinterest"></i></a>
+<a href="#" class="hover:text-emerald-400"><i class="fa-brands fa-facebook"></i></a>
+</div>
+</div>
+<div>
+<h4 class="text-stone-100 font-semibold tracking-wider text-xs uppercase mb-6">Quick Links</h4>
+<ul class="space-y-4">
+<li><a href="#" class="hover:text-stone-100 transition-colors">Aromatherapy Products</a></li>
+<li><a href="#" class="hover:text-stone-100 transition-colors">Body Scrubs Collection</a></li>
+<li><a href="#" class="hover:text-stone-100 transition-colors">Exclusive Gift Bundles</a></li>
+<li><a href="#" class="hover:text-stone-100 transition-colors">Seasonal Specials</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-stone-100 font-semibold tracking-wider text-xs uppercase mb-6">About Us</h4>
+<ul class="space-y-4">
+<li><a href="#" class="hover:text-stone-100 transition-colors">Our Ethical Sourcing</a></li>
+<li><a href="#" class="hover:text-stone-100 transition-colors">Ingredient Clean List</a></li>
+<li><a href="#" class="hover:text-stone-100 transition-colors">Sustainability Manifesto</a></li>
+<li><a href="#" class="hover:text-stone-100 transition-colors">Affiliate Spa Partners</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-stone-100 font-semibold tracking-wider text-xs uppercase mb-6">Contact & Support</h4>
+<p class="leading-relaxed mb-4">Have questions regarding orders, formulations, or wholesale pricing?</p>
+<p class="text-stone-200 font-medium">hello@naturescalmspa.com</p>
+<p class="text-xs text-stone-500 mt-2">Mon-Fri | 9 AM - 5 PM EST</p>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 pt-12 mt-12 border-t border-stone-800 text-xs text-center flex flex-col sm:flex-row items-center justify-between text-stone-500">
+<p>&copy; 2026 Nature's Calm Spa. All Rights Reserved. Prototype Built for Client Presentation.</p>
+<div class="flex space-x-6 mt-4 sm:mt-0">
+<a href="#" class="hover:text-stone-400">Privacy Policy</a>
+<a href="#" class="hover:text-stone-400">Terms of Service</a>
+<a href="#" class="hover:text-stone-400">Refund Policy</a>
+</div>
+</div>
+</footer>
+
+<!-- ========================================== -->
+<!-- INTERACTIVE DRAWERS/MODALS -->
+<!-- ========================================== -->
+
+<!-- 12. SHOPIFY LIVE THEME EDITOR PANEL -->
+<div id="theme-customizer" class="fixed right-0 top-0 h-full w-[340px] z-50 bg-white shadow-2xl border-l border-stone-200/80 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col">
+<div class="p-6 border-b border-stone-100 flex items-center justify-between" style="background-color: var(--soft-cream);">
+<div>
+<h3 class="font-semibold text-lg text-stone-800">Shopify Customizer</h3>
+<span class="text-[10px] tracking-widest uppercase text-stone-500">Theme Editor Preview</span>
+</div>
+<button onclick="toggleCustomizer()" class="text-stone-500 hover:text-stone-800 focus:outline-none">
+<i class="fa-solid fa-xmark text-lg"></i>
+</button>
+</div>
+
+<div class="p-6 flex-grow overflow-y-auto space-y-8">
+<!-- Info Banner -->
+<div class="p-4 bg-emerald-50 border border-emerald-100 rounded-lg text-xs leading-relaxed text-emerald-800">
+<i class="fa-solid fa-circle-info mr-1"></i>
+<strong>Client Demo:</strong> Test and preview custom themes in real-time. Show the client how easy it is to brand in Shopify.
+</div>
+
+<!-- Color Palette Customizer -->
+<div class="space-y-4">
+<h4 class="text-xs uppercase tracking-widest font-bold text-stone-400">Select Brand Palette</h4>
+
+<button onclick="changeTheme('sage')" class="w-full p-3.5 bg-stone-50 hover:bg-stone-100 rounded-xl border border-stone-200 text-left flex items-center justify-between active:scale-95 transition-all duration-200">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-[#4A5D4E] shadow-inner"></div>
+<span class="text-sm font-semibold text-stone-800">Sage Serenity (Original)</span>
+</div>
+<i class="fa-solid fa-check text-emerald-800 text-xs text-opacity-0" id="theme-check-sage"></i>
+</button>
+
+<button onclick="changeTheme('slate')" class="w-full p-3.5 bg-stone-50 hover:bg-stone-100 rounded-xl border border-stone-200 text-left flex items-center justify-between active:scale-95 transition-all duration-200">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-[#5F7374] shadow-inner"></div>
+<span class="text-sm font-semibold text-stone-800">Slate Coast (Modern Blue)</span>
+</div>
+<i class="fa-solid fa-check text-emerald-800 text-xs text-opacity-0" id="theme-check-slate"></i>
+</button>
+
+<button onclick="changeTheme('terracotta')" class="w-full p-3.5 bg-stone-50 hover:bg-stone-100 rounded-xl border border-stone-200 text-left flex items-center justify-between active:scale-95 transition-all duration-200">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-[#966B57] shadow-inner"></div>
+<span class="text-sm font-semibold text-stone-800">Warm Terracotta (Rose Wood)</span>
+</div>
+<i class="fa-solid fa-check text-emerald-800 text-xs text-opacity-0" id="theme-check-terracotta"></i>
+</button>
+</div>
+</div>
+
+<div class="p-6 border-t border-stone-100 bg-stone-50 text-xs text-center text-stone-500">
+Built to simulate standard Shopify Admin panel variables.
+</div>
+</div>
+
+<!-- 13. CART DRAWER (Interactive) -->
+<div id="cart-drawer" class="fixed right-0 top-0 h-full w-[380px] z-50 bg-white shadow-2xl border-l border-stone-200/80 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col">
+<div class="p-6 border-b border-stone-100 flex items-center justify-between">
+<h3 class="font-semibold text-lg text-stone-800">Your Basket (<span id="cart-drawer-count">0</span>)</h3>
+<button onclick="toggleCart()" class="text-stone-500 hover:text-stone-800 focus:outline-none">
+<i class="fa-solid fa-xmark text-lg"></i>
+</button>
+</div>
+
+<!-- Scrollable items area -->
+<div id="cart-items-container" class="flex-grow p-6 overflow-y-auto space-y-4">
+<!-- Rendered by JS, but starts with a gorgeous empty state -->
+<div id="empty-cart-state" class="text-center py-20">
+<div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center bg-stone-100 text-2xl text-stone-400 mb-4">
+<i class="fa-solid fa-bag-shopping"></i>
+</div>
+<h4 class="font-semibold text-stone-600">Your cart is empty.</h4>
+<p class="text-xs text-stone-400 mt-1">Start adding organic spa blends!</p>
+</div>
+</div>
+
+<!-- Total checkout footer -->
+<div id="cart-footer" class="p-6 border-t border-stone-100 bg-stone-50 space-y-4">
+<div class="flex items-center justify-between text-sm">
+<span class="text-stone-500 font-medium">Estimated Shipping</span>
+<span class="text-stone-800 font-bold" id="cart-shipping-value">Calculated at checkout</span>
+</div>
+<div class="flex items-center justify-between text-base">
+<span class="text-stone-600 font-semibold">Subtotal</span>
+<span class="text-stone-900 font-bold text-lg" id="cart-subtotal">Rs. 0</span>
+</div>
+
+<button onclick="handleCheckout()" class="w-full text-center text-xs font-bold tracking-widest text-white py-4 px-8 uppercase shadow hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all duration-300 rounded-md" style="background-color: var(--primary-green);">
+Proceed to Checkout
+</button>
+<p class="text-[10px] text-center text-stone-400">Tax and discount shipping options calculated dynamically during Shopify payments.</p>
+</div>
+</div>
+
+<!-- 14. DYNAMIC QUICK VIEW MODAL -->
+<div id="quickview-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+<div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl animate-fade-in flex flex-col md:flex-row">
+<!-- Close Trigger -->
+<button onclick="closeQuickView()" class="absolute right-4 top-4 w-8 h-8 rounded-full bg-white/80 border border-stone-200 text-stone-600 hover:text-stone-900 flex items-center justify-center focus:outline-none z-10 shadow-sm">
+<i class="fa-solid fa-xmark"></i>
+</button>
+
+<!-- Product Picture Left Side -->
+<div class="md:w-1/2 h-[300px] md:h-auto bg-stone-50">
+<img id="qv-image" src="" alt="Product Shot" class="w-full h-full object-cover">
+</div>
+
+<!-- Product Information Right Side -->
+<div class="md:w-1/2 p-8 flex flex-col justify-between">
+<div>
+<span id="qv-category" class="text-[10px] tracking-widest uppercase font-bold text-stone-400 block mb-1">Essential Oils</span>
+<h3 id="qv-title" class="text-2xl font-normal text-stone-800 mb-2">Lavender Ritual Oil</h3>
+
+<div class="flex items-center gap-2 mb-4">
+<div class="flex text-amber-400 text-xs">
+<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+</div>
+<span class="text-xs text-stone-500">(14 Verified Reviews)</span>
+</div>
+
+<p id="qv-price" class="text-xl font-bold text-stone-900 mb-4">Rs. 3,450</p>
+<p id="qv-desc" class="text-xs text-stone-600 leading-relaxed mb-6">
+An soothing botanical experience designed to dissolve environmental stress, promote tranquil rest, and leave skin lightly nourished.
+</p>
+
+<!-- Trust indicators inside quickview -->
+<div class="grid grid-cols-2 gap-3 mb-6 border-t border-stone-100 pt-4">
+<div class="flex items-center gap-1.5 text-[10px] text-stone-500 font-semibold uppercase">
+<i class="fa-solid fa-spa text-emerald-800"></i> 100% Organic
+</div>
+<div class="flex items-center gap-1.5 text-[10px] text-stone-500 font-semibold uppercase">
+<i class="fa-solid fa-leaf text-emerald-800"></i> Cruelty Free
+</div>
+</div>
+</div>
+
+<!-- Interactive Purchase Trigger -->
+<button id="qv-add-btn" onclick="" class="w-full text-center text-xs font-bold tracking-widest text-white py-3.5 uppercase hover:shadow-md active:scale-95 transition-all duration-200 rounded-md" style="background-color: var(--primary-green);">
+Add to Basket
+</button>
+</div>
+</div>
+</div>
+
+<!-- ========================================== -->
+<!-- JAVASCRIPT ENGINE -->
+<!-- ========================================== -->
+<script>
+// High-Quality Pinterest/Google aesthetic product database in PKR (Pakistani Rupees)
+const products = [
+{
+id: 1,
+title: "Provençal Lavender Oil",
+category: "Essential Oils",
+price: 3450,
+desc: "100% pure organic therapeutic Lavender distilled directly in southern France. Calms hyper-sensitive nervous systems, relieves muscle tension, and naturally prepares the mind for deep, restorative sleep cycles.",
+image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&q=80&w=600"
+},
+{
+id: 2,
+title: "Himalayan Cedarwood Salt Scrub",
+category: "Body Scrubs",
+price: 3950,
+desc: "Exfoliates using coarse pink Himalayan rock salts while restoring moisture with raw cold-pressed Jojoba oil. Cedarwood extract balances skin pH and grounds mood with a fresh earthy aroma.",
+image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&q=80&w=600"
+},
+{
+id: 3,
+title: "Coarse Coffee Restorative Soak",
+category: "Body Scrubs",
+price: 2450,
+desc: "Infused with rich caffeine antioxidants and coarse Arabica coffee beans. Highly energizing soak that naturally smooths body cell structures and restores blood flow.",
+image: "https://images.unsplash.com/photo-1601049676099-e7ed07d825b0?auto=format&fit=crop&q=80&w=600"
+},
+{
+id: 4,
+title: "Botanical Morning Glow Serum",
+category: "Skincare Kits",
+price: 5950,
+desc: "Fast-absorbing, light morning face oil enriched with bioactive rosehip extracts and botanical squalane. Protects sensitive moisture barriers and yields a bright radiant skin texture.",
+image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=600"
+},
+{
+id: 5,
+title: "Therapeutic Peppermint Scalp Elixir",
+category: "Essential Oils",
+price: 3650,
+desc: "Refreshing steam-distilled peppermint oil mixed with cold-pressed rosemary. Ideal for therapeutic scalp massages to stimulate blood flow, strengthen hair roots, and clarify mental focus.",
+image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&q=80&w=600"
+},
+{
+id: 6,
+title: "Complete Wellness Spa Pack",
+category: "Skincare Kits",
+price: 11950,
+desc: "The ultimate curated pack featuring our Provençal Lavender Oil, Himalayan Salt Scrub, and Morning Glow Face Serum. A ready-to-use botanical routine carefully bundled at a favorable price.",
+image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=600"
+}
+];
+
+// State Store
+let cart = [];
+let currentFilter = 'All';
+
+// 1. Theme Configuration Customizer
+function changeTheme(themeName) {
+const root = document.documentElement;
+
+// Clear checks
+document.getElementById('theme-check-sage').classList.add('text-opacity-0');
+document.getElementById('theme-check-slate').classList.add('text-opacity-0');
+document.getElementById('theme-check-terracotta').classList.add('text-opacity-0');
+
+if (themeName === 'sage') {
+root.style.setProperty('--primary-green', '#4A5D4E');
+root.style.setProperty('--primary-green-hover', '#3c4d40');
+root.style.setProperty('--soft-cream', '#F9F7F2');
+root.style.setProperty('--text-dark', '#2C332D');
+document.getElementById('theme-check-sage').classList.remove('text-opacity-0');
+} else if (themeName === 'slate') {
+root.style.setProperty('--primary-green', '#5F7374');
+root.style.setProperty('--primary-green-hover', '#4e5f60');
+root.style.setProperty('--soft-cream', '#F0F3F3');
+root.style.setProperty('--text-dark', '#2C3435');
+document.getElementById('theme-check-slate').classList.remove('text-opacity-0');
+} else if (themeName === 'terracotta') {
+root.style.setProperty('--primary-green', '#966B57');
+root.style.setProperty('--primary-green-hover', '#7e5846');
+root.style.setProperty('--soft-cream', '#FAF6F4');
+root.style.setProperty('--text-dark', '#3A302C');
+document.getElementById('theme-check-terracotta').classList.remove('text-opacity-0');
+}
+}
+
+// Initialize original default checks on startup
+document.addEventListener('DOMContentLoaded', () => {
+document.getElementById('theme-check-sage').classList.remove('text-opacity-0');
+renderProductCatalog();
+});
+
+// Toggle Visual Side panels
+function toggleCustomizer() {
+const panel = document.getElementById('theme-customizer');
+panel.classList.toggle('translate-x-full');
+}
+
+function toggleCart() {
+const panel = document.getElementById('cart-drawer');
+panel.classList.toggle('translate-x-full');
+}
+
+// 2. Render Product Catalog Grid (Dynamic Filter)
+function renderProductCatalog() {
+const container = document.getElementById('product-grid');
+container.innerHTML = '';
+
+const filteredProducts = currentFilter === 'All'
+? products
+: products.filter(p => p.category === currentFilter);
+
+filteredProducts.forEach(prod => {
+const pCard = document.createElement('div');
+pCard.className = 'bg-white rounded-xl overflow-hidden border border-stone-100 group shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between';
+pCard.innerHTML = `
+<div class="relative overflow-hidden h-[260px] bg-stone-50 cursor-pointer" onclick="openQuickView(${prod.id})">
+<img src="${prod.image}" alt="${prod.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+<span class="absolute top-3 left-3 bg-white text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded shadow-sm text-stone-600">${prod.category}</span>
+<!-- Quick View Hover Overlay -->
+<div class="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+<span class="bg-white/90 backdrop-blur-sm text-xs font-semibold uppercase tracking-widest text-stone-800 py-2.5 px-5 rounded shadow-md"><i class="fa-regular fa-eye mr-1.5"></i>Quick View</span>
+</div>
+</div>
+<div class="p-5 flex-grow flex flex-col justify-between">
+<div>
+<div class="flex text-amber-400 text-[10px] mb-2">
+<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+</div>
+<h3 class="font-semibold text-stone-800 text-base mb-1 hover:text-emerald-800 transition-colors cursor-pointer" onclick="openQuickView(${prod.id})">${prod.title}</h3>
+<p class="text-xs text-stone-500 line-clamp-2 leading-relaxed mb-4">${prod.desc}</p>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-stone-50">
+<span class="font-bold text-stone-900">Rs. ${prod.price.toLocaleString()}</span>
+<button onclick="addToCart(${prod.id})" class="text-xs font-bold uppercase tracking-wider text-stone-700 hover:text-white border border-stone-300 hover:border-transparent py-2 px-4 rounded transition-all active:scale-95" style="--tw-border-opacity: 1; background-color: transparent;">
+<span class="group-hover:text-white">Add +</span>
+</button>
+</div>
+</div>
+`;
+// Add hover class styles to dynamic buttons using CSS properties in tag elements
+const btn = pCard.querySelector('button');
+btn.onmouseenter = () => {
+btn.style.backgroundColor = 'var(--primary-green)';
+btn.style.color = '#ffffff';
+};
+btn.onmouseleave = () => {
+btn.style.backgroundColor = 'transparent';
+btn.style.color = 'var(--text-dark)';
+};
+container.appendChild(pCard);
+});
+}
+
+// Tab Filter Switching
+function filterCategory(catName) {
+currentFilter = catName;
+
+// Adjust active CSS states
+document.querySelectorAll('.filter-btn').forEach(btn => {
+btn.classList.remove('filter-btn-active');
+});
+document.getElementById(`btn-${catName}`).classList.add('filter-btn-active');
+
+renderProductCatalog();
+}
+
+// 3. Quick View Modal Mechanics
+function openQuickView(id) {
+const prod = products.find(p => p.id === id);
+if(!prod) return;
+
+document.getElementById('qv-image').src = prod.image;
+document.getElementById('qv-category').innerText = prod.category;
+document.getElementById('qv-title').innerText = prod.title;
+document.getElementById('qv-price').innerText = `Rs. ${prod.price.toLocaleString()}`;
+document.getElementById('qv-desc').innerText = prod.desc;
+
+// Wire up the dynamic add to cart function
+const addBtn = document.getElementById('qv-add-btn');
+addBtn.onclick = () => {
+addToCart(prod.id);
+closeQuickView();
+};
+
+document.getElementById('quickview-modal').classList.remove('hidden');
+}
+
+// Close Quick View
+function closeQuickView() {
+document.getElementById('quickview-modal').classList.add('hidden');
+}
+
+// 4. Cart Logic & Basket Drawer Render
+function addToCart(id) {
+const prod = products.find(p => p.id === id);
+if(!prod) return;
+
+// Check if item exists in basket
+const existing = cart.find(item => item.product.id === id);
+if (existing) {
+existing.quantity++;
+} else {
+cart.push({ product: prod, quantity: 1 });
+}
+
+// Fire updates
+updateCartUI();
+
+// Auto open the drawer to give instant shopify conversion feedback
+const panel = document.getElementById('cart-drawer');
+panel.classList.remove('translate-x-full');
+}
+
+function addFeatureSet() {
+// High-converting mini cart shortcut for Ritual Set
+const featureProduct = {
+id: 99,
+title: "Forest Healing Ritual Set",
+category: "Ritual Sets",
+price: 8950,
+desc: "Himalayan salts mixed with cedar wood extracts.",
+image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=600"
+};
+
+const existing = cart.find(item => item.product.id === 99);
+if (existing) {
+existing.quantity++;
+} else {
+cart.push({ product: featureProduct, quantity: 1 });
+}
+
+updateCartUI();
+document.getElementById('cart-drawer').classList.remove('translate-x-full');
+}
+
+function adjustQty(productId, amount) {
+const item = cart.find(i => i.product.id === productId);
+if (!item) return;
+
+item.quantity += amount;
+if (item.quantity <= 0) {
+cart = cart.filter(i => i.product.id !== productId);
+}
+
+updateCartUI();
+}
+
+function updateCartUI() {
+const counter = document.getElementById('cart-count');
+const drawerCounter = document.getElementById('cart-drawer-count');
+const container = document.getElementById('cart-items-container');
+const emptyState = document.getElementById('empty-cart-state');
+const subtotalText = document.getElementById('cart-subtotal');
+const shippingText = document.getElementById('cart-shipping-value');
+
+// Count total units in basket
+const totalUnits = cart.reduce((acc, curr) => acc + curr.quantity, 0);
+counter.innerText = totalUnits;
+drawerCounter.innerText = totalUnits;
+
+if (cart.length === 0) {
+emptyState.classList.remove('hidden');
+container.innerHTML = '';
+container.appendChild(emptyState);
+subtotalText.innerText = "Rs. 0";
+shippingText.innerText = "Calculated at checkout";
+return;
+}
+
+emptyState.classList.add('hidden');
+container.innerHTML = '';
+
+let subtotal = 0;
+
+cart.forEach(item => {
+const itemCost = item.product.price * item.quantity;
+subtotal += itemCost;
+
+const row = document.createElement('div');
+row.className = 'flex items-center gap-4 bg-stone-50 p-3 rounded-lg border border-stone-200/50';
+row.innerHTML = `
+<div class="w-16 h-16 rounded overflow-hidden bg-white shrink-0 border border-stone-100">
+<img src="${item.product.image}" alt="${item.product.title}" class="w-full h-full object-cover">
+</div>
+<div class="flex-grow">
+<h4 class="text-xs font-semibold text-stone-800 leading-snug">${item.product.title}</h4>
+<span class="text-xs font-bold text-stone-600 block mt-1">Rs. ${item.product.price.toLocaleString()}</span>
+
+<!-- Qty Selectors -->
+<div class="flex items-center gap-2 mt-2">
+<button onclick="adjustQty(${item.product.id}, -1)" class="w-5 h-5 rounded bg-white border border-stone-300 flex items-center justify-center text-xs text-stone-500 hover:text-stone-800 focus:outline-none"><i class="fa-solid fa-minus"></i></button>
+<span class="text-xs font-bold text-stone-700">${item.quantity}</span>
+<button onclick="adjustQty(${item.product.id}, 1)" class="w-5 h-5 rounded bg-white border border-stone-300 flex items-center justify-center text-xs text-stone-500 hover:text-stone-800 focus:outline-none"><i class="fa-solid fa-plus"></i></button>
+</div>
+</div>
+`;
+container.appendChild(row);
+});
+
+subtotalText.innerText = `Rs. ${subtotal.toLocaleString()}`;
+
+// Free Shipping threshold at Rs. 7,000 for Pakistan Delivery
+if (subtotal >= 7000) {
+shippingText.innerText = "FREE";
+shippingText.className = "text-emerald-700 font-bold text-xs uppercase tracking-wider";
+} else {
+shippingText.innerText = `Rs. 250`;
+shippingText.className = "text-stone-800 font-bold";
+}
+}
+
+// Interactions Mock triggers
+function handleCheckout() {
+alert("This simulates a Shopify Checkout Redirect! Your cart is worth " + document.getElementById('cart-subtotal').innerText + ". Standard checkout payment routing is secured.");
+}
+
+function handleSubscribe(e) {
+e.preventDefault();
+alert("Thank you! You have been subscribed with 15% OFF your next purchase!");
+e.target.reset();
+}
+</script>
+</body>
+</html>
